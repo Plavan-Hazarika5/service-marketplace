@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ServiceBrowser } from "@/components/ServiceBrowser";
+import { BecomeVendorButton } from "@/components/BecomeVendorButton";
 import { prisma } from "@/lib/prisma";
 import { getDefaultTenant } from "@/lib/tenant";
 
@@ -56,12 +57,7 @@ export default async function HomePage() {
               >
                 Browse services
               </Link>
-              <Link
-                href="/register"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-border px-6 py-3 text-sm text-white/80 hover:border-accent/40 hover:text-white transition-colors touch-manipulation"
-              >
-                Join as vendor
-              </Link>
+              <BecomeVendorButton />
             </div>
 
             <div className="mt-10 sm:mt-12 grid gap-3 sm:gap-4 sm:grid-cols-3">

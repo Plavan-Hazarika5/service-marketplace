@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState, Suspense } from "react";
 import { signIn } from "next-auth/react";
 import { Button, ErrorMessage, Input } from "@/components/ui";
 
@@ -16,11 +16,19 @@ function parseRegisterError(error: unknown): string {
   return "Registration failed";
 }
 
-export default function RegisterPage() {
+function RegisterForm() {
   const router = useRouter();
-  const [role, setRole] = useState<"CUSTOMER" | "VENDOR">("CUSTOMER");
+  const searchParams = useSearchParams();
+  const defaultRole = searchParams.get("role") === "VENDOR" ? "VENDOR" : "CUSTOMER";
+  const [role, setRole] = useState<"CUSTOMER" | "VENDOR">(defaultRole);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (searchParams.get("role") === "VENDOR") {
+      setRole("VENDOR");
+    }
+  }, [searchParams]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -71,7 +79,11 @@ export default function RegisterPage() {
           ← Back home
         </Link>
         <h1 className="mt-4 text-2xl sm:text-3xl font-bold text-white">Create account</h1>
-        <p className="mt-2 text-sm text-muted">Join as a customer or service vendor.</p>
+        <p className="mt-2 text-sm text-muted">
+          {role === "VENDOR"
+            ? "Register your business and start offering services."
+            : "Join as a customer or service vendor."}
+        </p>
 
         <div className="mt-6 grid grid-cols-2 gap-2 rounded-xl border border-border p-1">
           {(["CUSTOMER", "VENDOR"] as const).map((r) => (
@@ -97,7 +109,7 @@ export default function RegisterPage() {
           )}
           <ErrorMessage message={error} />
           <Button type="submit" disabled={loading} className="w-full min-h-12">
-            {loading ? "Creating account..." : "Create account"}
+            {loading ? "Creating account..." : role === "VENDOR" ? "Create vendor account" : "Create account"}
           </Button>
         </form>
 
@@ -109,5 +121,13 @@ export default function RegisterPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense fallback={<div className="min-h-dvh grid-bg flex items-center justify-center text-muted">Loading...</div>}>
+      <RegisterForm />
+    </Suspense>
   );
 }
