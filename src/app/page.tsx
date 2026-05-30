@@ -5,6 +5,8 @@ import { ServiceBrowser } from "@/components/ServiceBrowser";
 import { prisma } from "@/lib/prisma";
 import { getDefaultTenant } from "@/lib/tenant";
 
+export const dynamic = "force-dynamic";
+
 async function getMarketplaceData() {
   const tenant = await getDefaultTenant();
   if (!tenant) {

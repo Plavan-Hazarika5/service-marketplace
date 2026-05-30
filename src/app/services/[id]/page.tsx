@@ -5,6 +5,8 @@ import { Footer } from "@/components/Footer";
 import { ServiceDetailClient, ServiceDetailHeader } from "@/components/ServiceDetail";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 type PageProps = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: PageProps) {
